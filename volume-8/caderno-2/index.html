@@ -73,7 +73,7 @@ main{max-width:51rem;margin:auto;background:var(--paper);box-shadow:0 5px 28px #
     if(button.hasAttribute('data-print')) window.print();
     if(button.hasAttribute('data-read-share')) {
       const from=button.getAttribute('data-read-share');
-      const url=from.startsWith('/') ? new URL(from,location.origin).href : new URL(from,location.href).href;
+      const url=from.startsWith('/') ? new URL(from,"https://palavramesaemissao.com.br").href : new URL(from,location.href).href;
       try {
         if(navigator.share) { await navigator.share({title:document.title,url}); return; }
         if(navigator.clipboard){ await navigator.clipboard.writeText(url); update('Link copiado.'); button.textContent='Link copiado'; setTimeout(()=>{button.textContent='Compartilhar';},1700); return; }
